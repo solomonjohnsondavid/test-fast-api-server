@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from typing import List
 from pydantic import BaseModel
+import os
 
 app = FastAPI(title="Restaurant API", version="0.1.0")
 
@@ -37,4 +38,4 @@ async def get_restaurants():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", 8000)))
